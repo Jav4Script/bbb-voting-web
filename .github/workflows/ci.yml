@@ -26,6 +26,9 @@ jobs:
       - name: Dependency security audit
         run: pnpm audit || true
 
+      - name: Production dependency security audit
+        run: pnpm audit --prod || true
+
       - name: Lint
         run: pnpm exec eslint src
 

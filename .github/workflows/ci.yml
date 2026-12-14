@@ -20,6 +20,19 @@ jobs:
       - name: Enable pnpm
         run: corepack enable && corepack prepare pnpm@9.15.9 --activate
 
+      - name: Regenerate lockfile with pinned pnpm
+        run: pnpm install --lockfile-only --no-frozen-lockfile
+
+      - name: Commit regenerated lockfile
+        run: |
+          if ! git diff --quiet -- pnpm-lock.yaml; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add pnpm-lock.yaml
+            git commit -m 'chore(deps): regenerate pnpm lockfile'
+            git push origin "HEAD:${GITHUB_HEAD_REF}"
+          fi
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
